@@ -1,0 +1,36 @@
+# synthetic DSH_HOME for the manifest privacy test: HL_SECRET_SENTINEL_dsh_91 appears only in secret-bearing places
+ui-onboarding:
+  welcomeNoticeVersion: "HL_SECRET_SENTINEL_dsh_91-notice"
+agent-default-model:
+  provider: deepseek-official
+  model: deepseek-flash
+llm-pi-ai:
+  providers:
+    local-proxy:
+      api: openai-responses
+      baseURL: http://user:HL_SECRET_SENTINEL_dsh_91@127.0.0.1:51200/v1/HL_SECRET_SENTINEL_dsh_91
+      apiKeyEnv: HL_SECRET_SENTINEL_dsh_91_ENV
+      models:
+        - id: qwen-local
+          name: "HL_SECRET_SENTINEL_dsh_91 display name"
+    remote-js:
+      api: openai-completions
+      baseURL: !!js process.env.HL_SECRET_SENTINEL_dsh_91
+      apiKey: !!js process.env.HL_SECRET_SENTINEL_dsh_91_KEY
+      models:
+        - id: gemini-2.5-flash
+    literal-key:
+      api: anthropic-messages
+      baseURL: https://api.deepseek.com/anthropic
+      apiKey: sk-HL_SECRET_SENTINEL_dsh_91
+      models: [deepseek-flash]
+    private-host:
+      api: openai-completions
+      baseURL: https://HL_SECRET_SENTINEL_dsh_91.corp.example:8443/v1
+      models: [qwen-private]
+llm-deepseek:
+  token: HL_SECRET_SENTINEL_dsh_91-token
+  extraHeaders:
+    Authorization: Bearer HL_SECRET_SENTINEL_dsh_91
+agent-presets:
+  default: standard

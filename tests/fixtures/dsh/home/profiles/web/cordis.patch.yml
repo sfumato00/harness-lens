@@ -1,0 +1,2 @@
+- name: '@deepseek-ai/dsh-tool-web'
+  disabled: !!js process.env.HL_SECRET_SENTINEL_dsh_91 === '1'

@@ -1,0 +1,5 @@
+/target
+*.duckdb
+*.duckdb.wal
+/hl-otel
+__pycache__/

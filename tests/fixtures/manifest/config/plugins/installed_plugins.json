@@ -1,0 +1,8 @@
+{
+  "version": 2,
+  "plugins": {
+    "codex@openai-codex": [{ "scope": "user", "installPath": "/fixture/plugins/cache/openai-codex/codex/1.4.0", "version": "1.4.0" }],
+    "context-mode@context-mode": [{ "scope": "user", "installPath": "/fixture/plugins/cache/context-mode/context-mode/0.9.3", "version": "0.9.3" }],
+    "brand-tools@local-marketplace": [{ "scope": "user", "installPath": "/fixture/plugins/cache/local-marketplace/brand-tools/0.2.0", "version": "0.2.0" }]
+  }
+}

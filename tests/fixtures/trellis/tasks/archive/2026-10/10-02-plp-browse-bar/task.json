@@ -1,0 +1,32 @@
+{
+  "id": "plp-browse-bar",
+  "name": "plp-browse-bar",
+  "title": "<len:23>",
+  "description": "<len:79>",
+  "status": "completed",
+  "dev_type": null,
+  "scope": null,
+  "package": null,
+  "priority": "P2",
+  "creator": "<len:7>",
+  "assignee": "<len:7>",
+  "createdAt": "2026-10-02",
+  "completedAt": "2026-10-03",
+  "branch": "feat/plp-browse-bar",
+  "base_branch": "main",
+  "worktree_path": null,
+  "commit": "bab0345",
+  "pr_url": "<len:58>",
+  "subtasks": [],
+  "children": [],
+  "parent": "10-02-plp-redesign",
+  "relatedFiles": [],
+  "notes": "<len:0>",
+  "meta": {
+    "design_proposal": "<len:49>",
+    "design_system": "<len:49>",
+    "design_canvas": "<len:49>",
+    "design_doc": "<len:43>",
+    "worktree_path": "<len:25>"
+  }
+}

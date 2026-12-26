@@ -1,0 +1,28 @@
+{
+  "id": "media-gallery-v2",
+  "name": "media-gallery-v2",
+  "title": "<len:82>",
+  "description": "<len:247>",
+  "status": "completed",
+  "dev_type": null,
+  "scope": null,
+  "package": null,
+  "priority": "P2",
+  "creator": "<len:7>",
+  "assignee": "<len:7>",
+  "createdAt": "2026-09-17",
+  "completedAt": "2026-09-22",
+  "branch": "media-gallery-v2",
+  "base_branch": "main",
+  "worktree_path": null,
+  "commit": null,
+  "pr_url": null,
+  "subtasks": [],
+  "children": [],
+  "parent": null,
+  "relatedFiles": [],
+  "notes": "<len:0>",
+  "meta": {
+    "worktree_path": "<len:37>"
+  }
+}

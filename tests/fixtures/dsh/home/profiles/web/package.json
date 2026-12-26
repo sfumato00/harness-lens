@@ -1,0 +1,6 @@
+{
+  "name": "dsh-profile-web",
+  "private": true,
+  "dependencies": {"dsh-billing-glass": "file:/Users/someone/HL_SECRET_SENTINEL_dsh_91/glass"},
+  "dsh": {"profile": {"bundles": ["@deepseek-ai/dsh-base", "@deepseek-ai/dsh-web-app", "dsh-billing-glass"]}, "patchReload": "live"}
+}

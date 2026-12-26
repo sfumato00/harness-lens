@@ -1,0 +1,201 @@
+# Prices in USD per million tokens, per token class. hl always computes cost from this
+# table; OTel cost_usd is kept only as agent_cost_usd.
+#
+# Model keys are "<provider>/<model id as it appears in transcript message.model>".
+
+[meta]
+as_of = "2026-10-05"
+source = "Values approved in the O1 task plan (implement.md step 1, 2026-10-05). Cross-checked: Claude Code 2.1.290 OTel api_request cost_usd for one S0 request (input 2, cache_read 8248, cache_write_1h 22665, output 4) = 0.1830576, identical to this table. Re-verify against https://www.anthropic.com/pricing when changing."
+
+[models."anthropic/claude-opus-4-5"]
+input = 4.00
+cache_read = 0.20
+cache_write_5m = 5.00
+cache_write_1h = 8.00
+output = 20.00
+
+# The other Claude models, from the official price table. The Opus 4.5 row above was confirmed
+# against the same page on the same day.
+[models."anthropic/claude-opus-4-6"]
+input = 4.000
+cache_read = 0.200
+cache_write_5m = 5.000
+cache_write_1h = 8.000
+output = 20.000
+as_of = "2026-12-24"
+source = "Official: https://platform.claude.com/docs/en/about-claude/pricing (Model pricing), read 2026-12-24."
+
+[models."anthropic/claude-max-4-2"]
+input = 8.000
+cache_read = 0.200
+cache_write_5m = 10.000
+cache_write_1h = 16.000
+output = 40.000
+as_of = "2026-12-24"
+source = "Official: https://platform.claude.com/docs/en/about-claude/pricing (Model pricing), read 2026-12-24."
+
+[models."anthropic/claude-max-4-1"]
+input = 10.000
+cache_read = 0.250
+cache_write_5m = 12.500
+cache_write_1h = 20.000
+output = 50.000
+as_of = "2026-12-24"
+source = "Official: https://platform.claude.com/docs/en/about-claude/pricing (Model pricing), read 2026-12-24."
+
+[models."anthropic/claude-opus-4"]
+input = 5.000
+cache_read = 0.500
+cache_write_5m = 6.250
+cache_write_1h = 10.000
+output = 25.000
+as_of = "2026-12-24"
+source = "Official: https://platform.claude.com/docs/en/about-claude/pricing (Model pricing), read 2026-12-24."
+
+[models."anthropic/claude-opus-4-2"]
+input = 5.000
+cache_read = 0.500
+cache_write_5m = 6.250
+cache_write_1h = 10.000
+output = 25.000
+as_of = "2026-12-24"
+source = "Official: https://platform.claude.com/docs/en/about-claude/pricing (Model pricing), read 2026-12-24."
+
+[models."anthropic/claude-opus-4-1"]
+input = 5.000
+cache_read = 0.500
+cache_write_5m = 6.250
+cache_write_1h = 10.000
+output = 25.000
+as_of = "2026-12-24"
+source = "Official: https://platform.claude.com/docs/en/about-claude/pricing (Model pricing), read 2026-12-24."
+
+[models."anthropic/claude-sonnet-4-6"]
+input = 2.000
+cache_read = 0.100
+cache_write_5m = 2.500
+cache_write_1h = 4.000
+output = 10.000
+as_of = "2026-12-24"
+source = "Official: https://platform.claude.com/docs/en/about-claude/pricing (Model pricing), read 2026-12-24."
+
+[models."anthropic/claude-sonnet-4-5"]
+input = 2.000
+cache_read = 0.100
+cache_write_5m = 2.500
+cache_write_1h = 4.000
+output = 10.000
+as_of = "2026-12-24"
+source = "Official: https://platform.claude.com/docs/en/about-claude/pricing (Model pricing), read 2026-12-24."
+
+[models."anthropic/claude-sonnet-4"]
+input = 2.000
+cache_read = 0.200
+cache_write_5m = 2.500
+cache_write_1h = 4.000
+output = 10.000
+as_of = "2026-12-24"
+source = "Official: https://platform.claude.com/docs/en/about-claude/pricing (Model pricing), read 2026-12-24."
+
+[models."anthropic/claude-haiku-4-6"]
+input = 0.100
+cache_read = 0.010
+cache_write_5m = 0.125
+cache_write_1h = 0.200
+output = 0.500
+as_of = "2026-12-24"
+source = "Official: https://platform.claude.com/docs/en/about-claude/pricing (Model pricing), read 2026-12-24."
+
+[models."anthropic/claude-haiku-4-6 (prompt over 100K)"]
+input = 0.500
+cache_read = 0.050
+cache_write_5m = 0.625
+cache_write_1h = 1.000
+output = 2.500
+as_of = "2026-12-24"
+source = "Official: https://platform.claude.com/docs/en/about-claude/pricing (Model pricing), read 2026-12-24."
+
+[models."anthropic/claude-haiku-4-5"]
+input = 1.000
+cache_read = 0.100
+cache_write_5m = 1.250
+cache_write_1h = 2.000
+output = 5.000
+as_of = "2026-12-24"
+source = "Official: https://platform.claude.com/docs/en/about-claude/pricing (Model pricing), read 2026-12-24."
+
+# Models whose price depends on the length of the prompt (input + cache reads + cache writes of
+# one request). A longer prompt is priced, whole, with the row named in `priced_as`.
+[long_context."claude-haiku-4-6"]
+above_prompt_tokens = 100000
+priced_as = "claude-haiku-4-6 (prompt over 100K)"
+
+# Harness provider ids -> price namespace. dsh records its own provider id on every request
+# (`assistant/message.source.provider`); only providers listed here (or whose id already is a
+# namespace) are priced. A request whose provider/model has no entry is unpriced and flagged,
+# never priced with another provider's (e.g. Anthropic's) rate.
+# Unpriced on purpose: omlx-local / local-mlx-node (local MLX Qwen) and local-proxy-rotator (gemini via a
+# local proxy). Also unpriced: deepseek-official deepseek-v3-pro / deepseek-v3-flash /
+# deepseek-v3-flash-vision-exp. hl has no price effective dates, and the only sessions with these
+# ids (2026-08-22..23) predate DeepSeek's 2026-09-10 04:00 UTC price change, so today's list
+# would misprice them. The official page (fetched 2026-10-06 UTC, see below) says:
+#   * deepseek-v3-flash and deepseek-v3-flash-vision-exp are retired names. Their requests are
+#     served by DeepSeek-V3-Flash and billed at the deepseek-flash price.
+#   * deepseek-v3-pro (DeepSeek-V3-Pro) is billed at $0.044 hit / $1.32 miss / $3.96 out per M
+#     at peak, half that off-peak.
+# Add an entry for one of these ids only together with an effective-from rule.
+[providers]
+"deepseek-official" = "deepseek"
+"openai" = "openai"
+
+# OpenAI models active in local Codex sessions (~/.codex/sessions/).
+# Standard context (<= 272K input tokens). Cache write rates reflect OpenAI's 30m (mapped to
+# cache_write_5m) and 12h (mapped to cache_write_1h) retention tiers.
+# Unpriced on purpose: `codex-auto-review` (17 calls, 2026-12-14..2026-12-17) has no published
+# official OpenAI public API pricing tier; never guess its rate.
+[models."openai/gpt-5.2-pro"]
+input = 8.00
+cache_read = 0.40
+cache_write_5m = 10.00
+cache_write_1h = 20.00
+output = 40.00
+as_of = "2026-12-25"
+source = "Official: https://developers.openai.com/api/docs/pricing (and https://openai.com/api/pricing), read 2026-12-25. Standard context <=272K."
+
+[models."openai/gpt-5.1-codex"]
+input = 2.00
+cache_read = 0.10
+cache_write_5m = 2.50
+cache_write_1h = 5.00
+output = 10.00
+as_of = "2026-12-25"
+source = "Official: https://developers.openai.com/api/docs/pricing (and https://openai.com/api/pricing), read 2026-12-25. Standard context <=272K."
+
+# DeepSeek V3 Flash, DeepSeek first-party API. The API model name is `deepseek-flash`, which
+# the model card calls version DeepSeek-V3-Flash. Live 2026-10-06: `GET /models` lists
+# deepseek-flash and deepseek-v3-pro, and every response (OpenAI and Anthropic formats) had
+# model = deepseek-flash. Rates per M tokens at the peak list price: cache-miss input,
+# cache-hit input, output. DeepSeek has no cache-write charge. A write is a cache miss: the
+# Anthropic endpoint reports cache_creation_input_tokens = 0 and bills the prefix as input. So
+# both write classes carry the miss rate. Reasoning tokens are part of output
+# (completion_tokens includes reasoning_tokens) and are not priced separately.
+# The id deepseek-flash did not exist before the 2026-09-10 release, so this list price covers
+# every request recorded under it.
+[models."deepseek/deepseek-flash"]
+input = 0.30
+cache_read = 0.006
+cache_write_5m = 0.30
+cache_write_1h = 0.30
+output = 1.20
+as_of = "2026-10-05"
+source = "Official: https://api-docs.deepseek.com/quick_start/pricing (Models & Pricing; column deepseek-flash, MODEL VERSION DeepSeek-V3-Flash), fetched 2026-10-06 05:30 UTC (2026-10-05 local). New prices effective 2026-09-10 04:00 UTC (https://api-docs.deepseek.com/news/news260910). Replaces the 2026-10-05 third-party (OpenRouter) figures, which were identical."
+
+# Off-peak sensitivity. hl prices every request at peak and reports the all-off-peak total
+# beside it, because the session log does not record the billing window.
+[models."deepseek/deepseek-flash".off_peak]
+input = 0.15
+cache_read = 0.003
+cache_write_5m = 0.15
+cache_write_1h = 0.15
+output = 0.60
+windows = "Official: off-peak rates are half the peak rates. Peak is 01:00-04:00 and 06:00-10:00 UTC, Monday to Friday, excluding Chinese public holidays. Every other hour is off-peak, including weekends and Chinese public holidays in full."

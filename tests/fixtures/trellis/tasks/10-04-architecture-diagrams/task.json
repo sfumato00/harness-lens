@@ -1,0 +1,28 @@
+{
+  "id": "architecture-diagrams",
+  "name": "architecture-diagrams",
+  "title": "<len:88>",
+  "description": "<len:210>",
+  "status": "in_progress",
+  "dev_type": null,
+  "scope": null,
+  "package": null,
+  "priority": "P2",
+  "creator": "<len:7>",
+  "assignee": "<len:7>",
+  "createdAt": "2026-10-04",
+  "completedAt": null,
+  "branch": "architecture-map",
+  "base_branch": "main",
+  "worktree_path": null,
+  "commit": null,
+  "pr_url": null,
+  "subtasks": [],
+  "children": [],
+  "parent": null,
+  "relatedFiles": [],
+  "notes": "<len:0>",
+  "meta": {
+    "worktree_path": "<len:0>"
+  }
+}

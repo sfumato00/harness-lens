@@ -1,0 +1,26 @@
+# Declared configuration that exactly matches the fixture session's manifest
+# (S0 session 7ccb764d + tests/fixtures/manifest/{config,project}). `hl manifest diff`
+# reports 0 mismatches for it; the test toggles one plugin and expects exactly 1.
+
+cli_version = "2.1.290"
+trellis_version = "0.5.2"
+mcp_servers = ["local-notes", "playwright"]
+skills = ["anthropic-skills:pdf", "anthropic-skills:docx"]
+
+[main]
+effort = "high"
+model = "opus"
+
+# complete plugin set: an enabled plugin missing here is also a mismatch
+[plugins]
+"codex@openai-codex" = false
+"context-mode@context-mode" = true
+"brand-tools@local-marketplace" = true
+"stitch-build@google-labs-code-stitch-skills" = false
+
+[agents.trellis-implement]
+model = "opus"
+effort = "medium"
+
+[agents.trellis-check]
+model = "opus"

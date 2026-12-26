@@ -1,0 +1,28 @@
+{
+  "id": "home-interludes",
+  "name": "home-interludes",
+  "title": "<len:24>",
+  "description": "<len:157>",
+  "status": "completed",
+  "dev_type": null,
+  "scope": null,
+  "package": null,
+  "priority": "P2",
+  "creator": "<len:7>",
+  "assignee": "<len:7>",
+  "createdAt": "2026-10-03",
+  "completedAt": "2026-10-03",
+  "branch": "home-interludes",
+  "base_branch": "main",
+  "worktree_path": null,
+  "commit": null,
+  "pr_url": null,
+  "subtasks": [],
+  "children": [],
+  "parent": null,
+  "relatedFiles": [],
+  "notes": "<len:0>",
+  "meta": {
+    "worktree_path": "<len:26>"
+  }
+}

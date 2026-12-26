@@ -1,0 +1,13 @@
+# Declared configuration that exactly matches the synthetic dsh manifest fixture
+# (tests/fixtures/dsh/home, session session-manifest-1). The test toggles one key and
+# expects exactly one mismatch.
+expect_model = "deepseek-flash"
+
+[dsh]
+provider = "deepseek-official"
+model = "deepseek-flash"
+reasoning_effort = "high"
+permission_preset = "workspace-write"
+sandbox_mode = "workspace-write"
+approval_policy = "ask"
+agent_preset = "standard"

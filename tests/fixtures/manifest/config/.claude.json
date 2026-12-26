@@ -1,0 +1,7 @@
+{
+  "oauthAccount": { "emailAddress": "HL_SENTINEL_ACCOUNT@example.invalid", "accountUuid": "HL_SENTINEL_ACCOUNT_UUID" },
+  "mcpServers": { "local-notes": { "type": "stdio", "command": "notes-mcp" } },
+  "projects": {
+    "/fixture/project": { "mcpServers": { "project-db": { "type": "stdio", "command": "db-mcp" } } }
+  }
+}

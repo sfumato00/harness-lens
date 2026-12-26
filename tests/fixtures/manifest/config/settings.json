@@ -1,0 +1,22 @@
+{
+  "model": "opus",
+  "effortLevel": "high",
+  "env": {
+    "ANTHROPIC_API_KEY": "HL_SECRET_SENTINEL_42",
+    "SOME_SETTING": "HL_SECRET_SENTINEL_42"
+  },
+  "enabledPlugins": {
+    "codex@openai-codex": false,
+    "context-mode@context-mode": true,
+    "brand-tools@local-marketplace": true,
+    "stitch-build@google-labs-code-stitch-skills": false
+  },
+  "hooks": {
+    "SessionStart": [
+      { "hooks": [{ "type": "command", "command": "node ~/.claude/hooks/session-banner.mjs" }] }
+    ],
+    "Stop": [
+      { "hooks": [{ "type": "command", "command": "NOTIFY_TOKEN=HL_SECRET_SENTINEL_42 ~/.claude/hooks/notify.sh" }] }
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "enabledPlugins": {
+    "codex@openai-codex": false
+  },
+  "hooks": {
+    "UserPromptSubmit": [
+      { "matcher": "", "hooks": [{ "type": "command", "command": "python3 .claude/hooks/inject-workflow-state.py" }] }
+    ],
+    "SessionStart": [
+      { "matcher": "startup", "hooks": [{ "type": "command", "command": "python3 .claude/hooks/session-start.py" }] }
+    ]
+  }
+}
