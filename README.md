@@ -1,5 +1,11 @@
 # harness-lens (`hl`)
 
+> **Why this exists (30-Day Production Study):** `harness-lens` powers the telemetry loop described in [**I Didn't Architect My AI Agent Harness, I Grew It: 9 Telemetry Fixes, -37,044 LOC, and 80ms Git Gates**](https://personal-portfolio-b69.pages.dev/writing/telemetry-driven-harness-pruning) ([中文版](https://personal-portfolio-b69.pages.dev/writing/telemetry-driven-harness-pruning?lang=zh)).
+>
+> Auditing this ingestion pipeline uncovered 9 silent distortions (67.9% sandbox error misclassification, 13.5-hour phantom FIFO durations, and 872 dropped sessions) before 30 days of clean production data justified retiring 6,132 zero-hit post-tool hook runs and pruning 37,044 net LOC.
+>
+> Explore the interactive closed-loop architecture schematic: [Autonomous Engineering Harness Monograph](https://personal-portfolio-b69.pages.dev/projects/autonomous-engineering-harness) | [Technical Systems Dossier](https://personal-portfolio-b69.pages.dev/resume)
+
 `hl` is a local-first CLI that turns Claude Code and dsh (DeepSeek Harness) sessions into an OTel-shaped,
 Trellis-aware dataset in DuckDB. It reports token use, cost and outcome per Trellis task, phase and agent.
 
